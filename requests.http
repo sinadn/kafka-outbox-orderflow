@@ -1,0 +1,32 @@
+### Create an order. The response contains the order id.
+POST http://localhost:8081/api/orders
+Content-Type: application/json
+
+{
+  "customerEmail": "user@example.com",
+  "productName": "Clean Code",
+  "quantity": 2,
+  "unitPrice": 25.50,
+  "currency": "USD"
+}
+
+### Replace the UUID with the id returned above.
+GET http://localhost:8081/api/orders/00000000-0000-0000-0000-000000000000
+
+### Email registration is asynchronous; a brief initial 404 is normal.
+GET http://localhost:8082/api/notifications/by-order/00000000-0000-0000-0000-000000000000
+
+### Retry a FAILED email using the notification id (not the order id).
+POST http://localhost:8082/api/notifications/00000000-0000-0000-0000-000000000000/retry
+
+### Validation error example (400)
+POST http://localhost:8081/api/orders
+Content-Type: application/json
+
+{"customerEmail":"invalid","productName":"Book","quantity":0,"unitPrice":-1,"currency":"usd"}
+
+### Health checks
+GET http://localhost:8081/actuator/health
+
+###
+GET http://localhost:8082/actuator/health

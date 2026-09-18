@@ -1,0 +1,9 @@
+**/target/
+.idea/
+*.iml
+.env
+*.log
+.tools/
+
+# Local validation notes and machine-specific paths
+/VALIDATION.md
