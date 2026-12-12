@@ -66,6 +66,10 @@ management:
     mail:
       enabled: false
 app:
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    limit: ${RATE_LIMIT:100}
+    window-seconds: ${RATE_LIMIT_WINDOW_SECONDS:60}
   kafka:
     order-created-topic: ${ORDER_CREATED_TOPIC:orders.created.v1}
   email:
